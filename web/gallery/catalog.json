@@ -1,0 +1,112 @@
+[
+  {
+    "id": "coffee",
+    "title": "Coffee cup",
+    "kind": "copy-move",
+    "source": "demo",
+    "pair": 1,
+    "donor": "coffee",
+    "description": "A region from this image was repeated near the upper centre.",
+    "before": "/samples/original.jpg",
+    "after": "/samples/copy-move.jpg"
+  },
+  {
+    "id": "rocket",
+    "title": "Night launch",
+    "kind": "splice",
+    "source": "demo",
+    "pair": 2,
+    "donor": "hubble_deep_field",
+    "description": "A patch from Deep field was inserted near the upper left.",
+    "before": "/web/gallery/rocket-original.jpg",
+    "after": "/samples/splice.jpg"
+  },
+  {
+    "id": "chelsea",
+    "title": "Chelsea the cat",
+    "kind": "copy-move",
+    "source": "demo",
+    "pair": 3,
+    "donor": "chelsea",
+    "description": "A region from this image was repeated near the upper right.",
+    "before": "/web/gallery/chelsea-original.jpg",
+    "after": "/web/gallery/chelsea-copy-move.jpg"
+  },
+  {
+    "id": "camera",
+    "title": "Photographer",
+    "kind": "splice",
+    "source": "demo",
+    "pair": 4,
+    "donor": "coins",
+    "description": "A patch from Coin collection was inserted near the middle centre.",
+    "before": "/web/gallery/camera-original.jpg",
+    "after": "/web/gallery/camera-splice.jpg"
+  },
+  {
+    "id": "hubble_deep_field",
+    "title": "Deep field",
+    "kind": "copy-move",
+    "source": "demo",
+    "pair": 5,
+    "donor": "hubble_deep_field",
+    "description": "A region from this image was repeated near the lower centre.",
+    "before": "/web/gallery/hubble_deep_field-original.jpg",
+    "after": "/web/gallery/hubble_deep_field-copy-move.jpg"
+  },
+  {
+    "id": "astronaut",
+    "title": "Space suit",
+    "kind": "splice",
+    "source": "demo",
+    "pair": 6,
+    "donor": "brick",
+    "description": "A patch from Brick wall was inserted near the middle centre.",
+    "before": "/web/gallery/astronaut-original.jpg",
+    "after": "/web/gallery/astronaut-splice.jpg"
+  },
+  {
+    "id": "coins",
+    "title": "Coin collection",
+    "kind": "copy-move",
+    "source": "demo",
+    "pair": 7,
+    "donor": "coins",
+    "description": "A region from this image was repeated near the lower right.",
+    "before": "/web/gallery/coins-original.jpg",
+    "after": "/web/gallery/coins-copy-move.jpg"
+  },
+  {
+    "id": "grass",
+    "title": "Grass texture",
+    "kind": "splice",
+    "source": "demo",
+    "pair": 8,
+    "donor": "coffee",
+    "description": "A patch from Coffee cup was inserted near the middle left.",
+    "before": "/web/gallery/grass-original.jpg",
+    "after": "/web/gallery/grass-splice.jpg"
+  },
+  {
+    "id": "brick",
+    "title": "Brick wall",
+    "kind": "copy-move",
+    "source": "demo",
+    "pair": 9,
+    "donor": "brick",
+    "description": "A region from this image was repeated near the upper centre.",
+    "before": "/web/gallery/brick-original.jpg",
+    "after": "/web/gallery/brick-copy-move.jpg"
+  },
+  {
+    "id": "gravel",
+    "title": "Gravel path",
+    "kind": "splice",
+    "source": "demo",
+    "pair": 10,
+    "donor": "chelsea",
+    "description": "A patch from Chelsea the cat was inserted near the upper left.",
+    "before": "/web/gallery/gravel-original.jpg",
+    "after": "/web/gallery/gravel-splice.jpg"
+  }
+]
