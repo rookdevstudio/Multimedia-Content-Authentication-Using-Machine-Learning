@@ -1,0 +1,337 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Traceframe v2 | Project guide · தமிழ்</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5fa;color:#1a2941;font:17px/1.7 'Segoe UI',Nirmala UI,sans-serif}
+header{background:#162446;color:white;padding:18px 5%;font-weight:bold;letter-spacing:1px}header span{color:#89e5d2}
+main{margin:auto;max-width:1040px;background:white;padding:4% 5%;overflow-wrap:anywhere}
+h1{font-size:clamp(29px,4vw,48px);letter-spacing:-1px;line-height:1.16;margin:0 0 24px}h2{margin:56px 0 20px;color:#303eb5;font-size:26px;border-top:2px solid #d4def0;padding-top:24px}h3{color:#006e69}
+img{display:block;width:100%;border-radius:10px;border:1px solid #dce5f1;margin:22px auto}
+a{color:#3246bd}pre{padding:16px;color:white;background:#162446;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+code{font:0.92em/1.7 Consolas,monospace}p[lang=ta]{border-left:3px solid #00a487;padding:12px 20px;background:#effaf7;line-height:1.9;font-size:16px}
+li{margin-bottom:10px}table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid #d6deed;padding:11px;text-align:left}th{background:#eff3fa}td img{margin:0;min-width:80px}
+tr{break-inside:avoid}h2,h3{break-after:avoid} @media(max-width:650px){table{display:block;overflow:auto}td,th{padding:6px}body{font-size:16px}}
+@media print{body{background:white;font-size:11pt}main{padding:0}img{max-height:72vh;object-fit:contain}p[lang=ta],table{font-size:10pt}}
+</style><header>TRACEFRAME &nbsp; <span>02</span> &nbsp; / &nbsp; PROJECT GUIDE &nbsp; · &nbsp; தமிழ் &amp; ENGLISH</header><main><h1 id="multimedia-content-authentication-using-machine-learning">Multimedia Content Authentication Using Machine Learning</h1>
+<p><strong>Traceframe v2 · M.Sc. Computer Science · Image forensics · Created by rookdevstudio</strong></p>
+<p>Can a single photograph reveal where someone copied a patch or added part of another scene? Traceframe looks for signs of these edits and flags a photo for closer inspection. If you have a trusted original, you can also view the differences between both versions. The classifier gives one decision for the whole image. It cannot establish authorship, intent or authenticity.</p>
+<p lang="ta">ஒரு புகைப்படத்தில் அதே பகுதியை நகலெடுத்து ஒட்டியிருக்கிறார்களா? வேறு படத்திலிருந்து ஒரு பகுதியைச் சேர்த்திருக்கிறார்களா? இந்தத் திட்டம் அதற்கான தடயங்களை அளந்து, எந்தப் படத்தை மீண்டும் ஆய்வு செய்ய வேண்டும் என்று காட்டுகிறது. நம்பகமான அசல் படம் இருந்தால் மாற்றங்களையும் ஒப்பிட்டுப் பார்க்கலாம். இந்த முடிவை மட்டும் வைத்து ஒரு படம் உண்மையானது அல்லது போலியானது என்று உறுதிசெய்ய முடியாது.</p>
+<p><img alt="Live analysis of the edited space suit photograph" src="docs/screenshots/02-result.jpg" /></p>
+<p><strong>Quick demo</strong> · Open <strong>START.bat</strong> on Windows, then select <strong>Splicing → Compare → Show differences</strong>. The patch on the space suit is easiest to spot in the orange overlay.</p>
+<p><strong>உடனடி செய்முறை</strong> · Windows கணினியில் <strong>START.bat</strong> திறக்கவும். <strong>Splicing → Compare → Show differences</strong> தேர்வு செய்தால் விண்வெளி வீரரின் உடையில் சேர்த்த பகுதி ஆரஞ்சு நிறத்தில் தெரியும்.</p>
+<h2 id="1-installation">1. Installation · நிறுவும் முறை</h2>
+<ol>
+<li>Install <strong><a href="https://www.python.org/downloads/windows/">Python 3.12, Windows 64-bit</a></strong> with pip, venv and the Python launcher. Enable “Add Python to PATH”. Python itself is a prerequisite. No GPU, API key, login or database is required.</li>
+<li>Extract the entire ZIP to a writable folder such as <code>C:\Projects\Traceframe</code>. Keep the subfolders together. The client ZIP has Windows x64 packages in <code>wheels</code> for offline installation. The <a href="https://github.com/rookdevstudio/Multimedia-Content-Authentication-Using-Machine-Learning">GitHub source</a> downloads packages once during setup.</li>
+<li>Double-click <strong>START.bat</strong>. Wait for setup to finish and keep its console open. It prepares a local environment, loads the trained model and opens the browser. Use the address printed in the console, normally <a href="http://127.0.0.1:5093/">http://127.0.0.1:5093/</a>. If busy, the launcher tries up to eleven more ports.</li>
+<li>Stop with <strong>Ctrl+C</strong> in the console. To run again, open <strong>START.bat</strong>. To read this guide offline, open <strong>START_HERE.html</strong>. The web app itself needs the running Python server.</li>
+</ol>
+<p><strong>தமிழில் படிப்படியாக</strong></p>
+<ol>
+<li>Windows 64-bit கணினியில் Python 3.12 நிறுவவும். நிறுவும்போது <strong>pip</strong>, <strong>venv</strong>, <strong>Python Launcher</strong>, <strong>Add Python to PATH</strong> வசதிகளைத் தேர்வு செய்யவும். தனி GPU அல்லது API key தேவையில்லை.</li>
+<li>ZIP மீது வலது கிளிக் செய்து <strong>Extract All</strong> தேர்வு செய்யவும். ZIP-க்குள் இருந்தபடியே இயக்க வேண்டாம். எல்லா துணைக் கோப்புறைகளையும் ஒன்றாக வைத்திருக்கவும். Client ZIP-ல் தேவையான தொகுப்புகள் உள்ளன. Python நிறுவிய பிறகு இணையம் இல்லாமலும் இயக்கலாம். GitHub-லிருந்து எடுத்தால் முதல் முறை இணையம் தேவை.</li>
+<li><strong>START.bat</strong> மீது இருமுறை கிளிக் செய்யவும். முதல் முறை தொகுப்புகளை நிறுவச் சிறிது நேரம் ஆகும். கருப்பு நிறச் சாளரத்தைத் திறந்தே வைக்கவும். உலாவி தானாகத் திறக்காவிட்டால் அந்தச் சாளரத்தில் வரும் முகவரியைத் திறக்கவும்.</li>
+<li>நிறுத்த <strong>Ctrl+C</strong> அழுத்தவும். அடுத்த முறையும் <strong>START.bat</strong> போதும். வழிகாட்டியை மட்டும் படிக்க <strong>START_HERE.html</strong> திறக்கலாம்.</li>
+</ol>
+<p><img alt="Upload an image or choose a built-in example" src="docs/screenshots/01-home.jpg" /></p>
+<h3 id="manual-setup">Manual setup · கட்டளை மூலம் இயக்க</h3>
+<p>From the extracted project directory in Windows PowerShell, use the following commands if you prefer manual installation. For the client ZIP, add <code>--no-index --find-links wheels</code> after <code>pip install</code> for offline setup. On macOS or Linux use Python 3.12, <code>python3.12 -m venv .venv</code> and <code>.venv/bin/python</code> for the remaining commands. The bundled wheels and launcher target Windows only.</p>
+<p>Windows PowerShell-ல் திட்டக் கோப்புறையைத் திறந்து கீழுள்ள கட்டளைகளை இயக்கலாம். இணையமின்றி நிறுவ Client ZIP-ல் உள்ள <code>wheels</code> கோப்புறையைப் பயன்படுத்தவும். வழக்கமாக <strong>START.bat</strong> இயக்கினால் இந்தப் படிகள் தானாக நடக்கும்.</p>
+<pre><code class="language-powershell">py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe app.py --open
+</code></pre>
+<h2 id="2-demonstration">2. Demonstration · நேரடி விளக்கம்</h2>
+<ol>
+<li>Click <strong>Original</strong> to analyze the cat, then <strong>Analyze edited version</strong> to run the copied patch through the same model. The label describes the known sample. Its prediction comes from the pixels.</li>
+<li>Select <strong>New analysis → Splicing</strong>. In the recorded run the model returned <strong>56.1 / 100</strong>, above the <strong>48 / 100</strong> review threshold. Click <strong>Analyze original</strong> to check the control separately. The score changes with the selected image.</li>
+<li>For your own photo, choose or drop a single still JPEG or PNG. Maximum 12 MiB, 24 million pixels, 96 to 12,000 pixels per side and aspect ratio up to 6:1. Audio, animation and video are outside this project.</li>
+<li>Use <strong>Save results</strong> to download JSON containing the filename, model score on a 0–1 scale, decision and measurements. The JSON omits preview pixels. <strong>Print / Save PDF</strong> opens the browser print dialog. Choose Save as PDF to keep a visual report. Check names and images before sharing.</li>
+</ol>
+<p><strong>வகுப்பில் செய்து காட்ட</strong></p>
+<ol>
+<li><strong>Original</strong> அழுத்தி பூனைப் படத்தின் முடிவைக் காட்டவும். பிறகு திருத்திய பதிப்பைத் தேர்வு செய்து மதிப்பெண் எப்படி மாறுகிறது என்பதைச் சொல்லவும். மாதிரியின் முன்கூட்டிய பெயர் கணிப்புக்கு உள்ளீடாகப் பயன்படுவதில்லை.</li>
+<li><strong>New analysis → Splicing</strong> தேர்வு செய்யவும். இந்தச் சோதனையில் வந்த 56.1 மதிப்பு, 48 என்ற வரம்பைக் கடந்ததால் மீண்டும் ஆய்வு செய்யுமாறு செயலி கூறுகிறது. இது 56.1 சதவீதம் போலியான படம் என்று பொருளல்ல.</li>
+<li>உங்கள் JPEG அல்லது PNG படத்தை இழுத்து விடலாம். நிலைப்படம் மட்டும் ஏற்கப்படும். அதிகபட்சம் 12 MiB மற்றும் 24 மெகாபிக்சல். ஒவ்வொரு பக்கமும் 96 முதல் 12,000 பிக்சல் வரை இருக்க வேண்டும். நீள அகல விகிதம் 6:1 வரை இருக்கலாம்.</li>
+<li><strong>Save results</strong> மூலம் அளவீடுகளை JSON கோப்பாகப் பெறலாம். <strong>Print / Save PDF</strong> மூலம் படத்துடன் அறிக்கையைச் சேமிக்கலாம். பகிரும் முன் கோப்பின் பெயரையும் படத்தையும் சரிபார்க்கவும்.</li>
+</ol>
+<h3 id="compare">Compare · படங்களை ஒப்பிடுதல்</h3>
+<p><strong>Compare</strong> displays a sample pair together. For an uploaded photo choose <strong>Add reference</strong> and select an aligned original with the same oriented width and height. Check that the framing matches. The score applies only to the selected photo.</p>
+<p lang="ta">மாதிரிப் படங்களுக்கு <strong>Compare</strong> அழுத்தவும். சொந்தப் படத்திற்கு <strong>Add reference</strong> மூலம் அதே அளவும் அதே காட்சியமைப்பும் உள்ள அசல் படத்தைச் சேர்க்கவும். மதிப்பெண் முதலில் ஆய்வு செய்த படத்திற்கு மட்டுமே பொருந்தும்.</p>
+<p><img alt="Original and edited photograph side by side" src="docs/screenshots/03-compare.jpg" /></p>
+<p><strong>Show differences</strong> marks preview pixels in orange when any RGB channel differs by more than the slider setting. At 24, the space suit pair shows 5.7% changed pixels. Lowering the slider reveals smaller changes, including compression artifacts. The slider does not affect model predictions.</p>
+<p><strong>Show differences</strong> அழுத்தினால் ஏதேனும் ஒரு நிறச் சேனலின் வித்தியாசம் தேர்ந்தெடுத்த வரம்பைத் தாண்டும் இடங்கள் ஆரஞ்சு நிறத்தில் தெரியும். இங்கே 24 என்ற வரம்பில் 5.7% பிக்சல்கள் மாறியுள்ளன. வரம்பைக் குறைத்தால் JPEG சுருக்கத்தால் வந்த சிறு வேறுபாடுகளும் தெரியும். இதனால் மாதிரியின் கணிப்பு மாறாது.</p>
+<p><img alt="Adjustable reference difference map" src="docs/screenshots/04-differences.jpg" /></p>
+<p><strong>Noise residual</strong> amplifies the absolute difference between the grayscale image and a smoothed copy. Edges, hair and texture can also appear bright. This view needs no reference and cannot identify a forged area by itself.</p>
+<p><strong>Noise residual</strong> பகுதியில் சாம்பல் நிறப் படத்திற்கும் அதை மென்மையாக்கிய பிரதிக்கும் இடையிலான வேறுபாடு பெரிதாக்கப்படுகிறது. தலைமுடி, விளிம்பு போன்ற இயல்பான விவரங்களும் ஒளிரலாம். ஒளிரும் இடம் திருத்தப்பட்டது என்பதற்கு இது மட்டும் ஆதாரமாகாது.</p>
+<p><img alt="Amplified image detail" src="docs/screenshots/05-residual.jpg" /></p>
+<h2 id="3-abstract-and-architecture">3. Abstract and architecture · ஆய்வுச் சுருக்கமும் தொகுதிகளும்</h2>
+<p>The study asks whether adding local noise, texture, seam and colour measurements improves edit detection over repetition measurements alone. It compares two classifiers on the same source-separated partitions. The four-feature linear SVM reached 66.7% validation F1. With all twelve features, validation F1 reached 80.6%. A local web application exposes the decision and visual checks so the reviewer can inspect both successful and failed predictions.</p>
+<p lang="ta">படத்தில் மீண்டும் வரும் பகுதிகளை மட்டும் அளப்பதைவிட, நிறம், நுண்விவரம், விளிம்பு மற்றும் இரைச்சலையும் சேர்த்து அளந்தால் திருத்தங்களைக் கண்டறியும் திறன் உயருமா என்பதே ஆய்வுக் கேள்வி. ஒரே தரவுப் பிரிவுகளில் இரண்டு வகைப்படுத்திகளை ஒப்பிட்டோம். நான்கு அம்சங்களுடன் SVM பெற்ற சரிபார்ப்பு F1 மதிப்பு 66.7%. பன்னிரண்டு அம்சங்களுடன் அது 80.6% ஆனது. சரியான கணிப்புகளையும் தவறுகளையும் நேரடியாகப் பார்க்கும் வசதி செயலியில் உள்ளது.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Responsibility</th>
+<th>செயல்பாடு</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>app.py</code></td>
+<td>Flask serves the interface on loopback. The API reads image bytes into memory and returns JSON.</td>
+<td>உள்ளூர் கணினியிலேயே படத்தை ஆய்வு செய்கிறது. பதிவேற்றிய படத்தைச் சேமிப்பதில்லை.</td>
+</tr>
+<tr>
+<td><code>forensics.py</code></td>
+<td>Pillow validates the file, corrects EXIF orientation, scales to a maximum side of 512 px and composites transparency over white. OpenCV extracts 12 measurements.</td>
+<td>படத்தைச் சரியான திசைக்கு மாற்றி, அளவைக் குறைத்து, வெளிப்படையான பகுதிகளை வெள்ளையாக்கி அளவீடுகளை எடுக்கிறது.</td>
+</tr>
+<tr>
+<td><code>train.py</code></td>
+<td>Builds controlled pairs from photos or replays the numeric feature table.</td>
+<td>அசல் மற்றும் திருத்திய பட ஜோடிகளை உருவாக்குகிறது. சேமித்த அளவீடுகளிலிருந்தும் மீண்டும் பயிற்சி அளிக்கலாம்.</td>
+</tr>
+<tr>
+<td><code>learning.py</code></td>
+<td>NumPy implements a linear SVM and a 75-tree random forest. Validation F1 selects the operating threshold and model.</td>
+<td>இரு வகைப்படுத்திகளையும் ஒப்பிட்டு சரிபார்ப்புத் தரவில் சிறந்த F1 தரும் மாதிரியையும் வரம்பையும் தேர்ந்தெடுக்கிறது.</td>
+</tr>
+<tr>
+<td><code>model/classifier.json</code></td>
+<td>Stores fitted parameters, feature order, threshold and evaluation results.</td>
+<td>புதிய படத்தைச் சோதிக்கத் தேவையான மாதிரி விவரங்கள் உள்ளன.</td>
+</tr>
+<tr>
+<td><code>web/</code></td>
+<td>The browser presents the score, paired views, overlay, gallery, study and reports.</td>
+<td>மதிப்பெண், ஒப்பீடு, மாதிரிகள், சோதனை முடிவுகள் மற்றும் அறிக்கைகளைக் காட்டுகிறது.</td>
+</tr>
+<tr>
+<td><code>tests/</code></td>
+<td>Checks input errors, routes, repeated training, data separation and gallery predictions.</td>
+<td>தவறான உள்ளீடு, பயிற்சி, தரவுப் பிரிப்பு மற்றும் கணிப்புகளைச் சோதிக்கிறது.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How the 12 features work</strong> · ORB finds keypoints. Mutual descriptor matches at least 24 pixels apart vote for a common displacement. Four measurements capture matches, consistent shifts and their ratios. Four more describe residual level, residual variation, unusually large changes between nearby blocks and texture variation. The final four measure horizontal and vertical transitions, the weaker of these two and a local chroma jump. A naturally repeated pattern can resemble a copy.</p>
+<p><strong>12 அம்சங்கள் எப்படி வேலை செய்கின்றன?</strong> ORB படத்தில் தனித்துவமான புள்ளிகளைத் தேடுகிறது. குறைந்தது 24 பிக்சல் இடைவெளியில் பொருந்தும் புள்ளிகள் ஒரே திசையில் ஒரே அளவு நகர்ந்துள்ளனவா எனக் கணக்கிடப்படுகிறது. இதற்கு நான்கு அளவீடுகள். இரைச்சல் மற்றும் நுண்விவர மாறுபாட்டுக்கு நான்கு. கிடைமட்ட, செங்குத்து விளிம்புகள், அவற்றில் குறைந்த வலிமை மற்றும் திடீர் நிறமாற்றத்திற்கு மேலும் நான்கு. இயல்பாகத் திரும்பத் திரும்ப வரும் வடிவங்களும் மாதிரியைத் தவறாக வழிநடத்தலாம்.</p>
+<p><img alt="Method page in the application" src="docs/screenshots/08-method.jpg" /></p>
+<h2 id="4-experiment-and-results">4. Experiment and results · சோதனையும் முடிவுகளும்</h2>
+<p>We pooled 300 BSDS300 photographs and made a new source split with seed 2026. This is our controlled experiment, independent of the Berkeley segmentation benchmark. Each source supplies one unmodified control crop and one simulated rectangular edit. A copy-move takes pixels from the same image. A splice takes pixels from a different photo in the same partition. Some edges are softened. Both versions use the same PNG or JPEG export settings.</p>
+<p>BSDS300 தொகுப்பிலுள்ள 300 படங்களை முதலில் மூன்று தனிப் பிரிவுகளாகப் பிரித்தோம். ஒவ்வொரு படத்திலிருந்தும் திருத்தாத ஒரு பிரதியும் சோதனைக்காகத் திருத்திய ஒரு பிரதியும் உருவாக்கினோம். அதே படத்தின் பகுதியை நகலெடுத்தால் <strong>Copy-move</strong>. அதே தரவுப் பிரிவில் உள்ள வேறு படத்திலிருந்து சேர்த்தால் <strong>Splicing</strong>. இரு பிரதிகளுக்கும் ஒரே சேமிப்பு அமைப்பைப் பயன்படுத்தினோம். ஒரு மூலப் படம் வேறு பிரிவில் மீண்டும் வராததால் அந்தப் படத்தை நினைவில் வைத்துக் கொண்டு பதில் சொல்வதற்கான வாய்ப்பு குறைகிறது.</p>
+<table>
+<thead>
+<tr>
+<th>Split / பிரிவு</th>
+<th style="text-align: right;">Source photos</th>
+<th style="text-align: right;">Controls</th>
+<th style="text-align: right;">Edits</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Training / பயிற்சி</td>
+<td style="text-align: right;">180</td>
+<td style="text-align: right;">180</td>
+<td style="text-align: right;">180</td>
+<td style="text-align: right;">360</td>
+</tr>
+<tr>
+<td>Validation / தேர்வு</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">120</td>
+</tr>
+<tr>
+<td>Test / இறுதிச் சோதனை</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">120</td>
+</tr>
+</tbody>
+</table>
+<p>The SVM uses training-set standardization, squared hinge loss and L2 regularization. A sigmoid maps its margin to a display score. The forest averages tree outputs. Both run with four and twelve features. We selected the best validation F1 over thresholds from 0.05 to 0.95 in steps of 0.01. The selected 12-feature linear SVM flags scores at or above 0.48. Test data was used for reporting after selection.</p>
+<p lang="ta">பயிற்சித் தரவின் சராசரி மற்றும் சிதறலைப் பயன்படுத்தி SVM அளவீடுகளை ஒரே அளவுகோலுக்குக் கொண்டுவருகிறது. ஒவ்வொரு மாதிரிக்கும் 0.05 முதல் 0.95 வரை வெவ்வேறு வரம்புகளைச் சரிபார்த்தோம். தேர்வான 12 அம்ச SVM-இன் வரம்பு 0.48. திரையில் இது 48/100 என்று காட்டப்படும். இறுதிச் சோதனைத் தரவு மாதிரி தேர்வுக்குப் பயன்படவில்லை.</p>
+<table>
+<thead>
+<tr>
+<th>Actual class / உண்மை நிலை</th>
+<th style="text-align: right;">Clear / குறிக்கவில்லை</th>
+<th style="text-align: right;">Flagged / ஆய்வுக்குக் குறித்தது</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original / அசல்</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr>
+<td>Edited / திருத்தியது</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">50</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Calculation</th>
+<th>Meaning / பொருள்</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accuracy</td>
+<td>88 / 120 = <strong>73.33%</strong></td>
+<td>Correct decisions overall · மொத்தச் சரியான கணிப்புகள்</td>
+</tr>
+<tr>
+<td>Precision</td>
+<td>50 / 72 = <strong>69.44%</strong></td>
+<td>Flags that were edits · குறித்த படங்களில் உண்மையில் திருத்தியவை</td>
+</tr>
+<tr>
+<td>Recall</td>
+<td>50 / 60 = <strong>83.33%</strong></td>
+<td>Edits caught · கண்டறிந்த திருத்தங்கள்</td>
+</tr>
+<tr>
+<td>F1</td>
+<td>100 / 132 = <strong>75.76%</strong></td>
+<td>Harmonic mean of precision and recall · இரு அளவுகளையும் இணைக்கும் மதிப்பு</td>
+</tr>
+</tbody>
+</table>
+<p>The model caught 24 of 30 copy-moves and 26 of 30 splices. A system that flags every photo on this balanced set already achieves 66.7% F1 and 50% accuracy. Inspect the confusion matrix alongside F1. Genuine photos can trigger false alarms and subtle, resized or blended edits can be missed. The experiment cannot establish accuracy on arbitrary social media images or AI-generated content.</p>
+<p>30 நகல் திருத்தங்களில் 24, வேறு படத்திலிருந்து சேர்த்த 30 திருத்தங்களில் 26 கண்டறியப்பட்டன. 22 அசல் படங்கள் தவறாகக் குறிக்கப்பட்டன. 10 திருத்தங்கள் கண்டறியப்படவில்லை. சமூக வலைதளப் படங்கள் அல்லது AI உருவாக்கிய படங்களுக்கு இதே துல்லியம் கிடைக்கும் என்று கூற முடியாது. நம்பகமான மூலப் படத்துடன் ஒப்பிட்டு முடிவு எடுக்க வேண்டும்.</p>
+<p><img alt="Validation comparison and test confusion matrix" src="docs/screenshots/06-evaluation.jpg" /></p>
+<h2 id="5-sample-gallery">5. Sample gallery · மாதிரிப் படங்கள்</h2>
+<p>Open <strong>Samples → Test all 20 images → Export CSV</strong>. The gallery is separate from training and testing. In the recorded run <strong>14 of 20</strong> matched. The coffee and launch controls triggered false alarms. Edits in Deep field, Coin collection, Brick wall and Gravel path were missed. Use one failure in the viva to explain the model's limits. The linked originals are reference versions prepared for this demo.</p>
+<p><strong>Samples</strong> பக்கத்தில் <strong>Test all 20 images</strong> அழுத்தி, முடிந்ததும் <strong>Export CSV</strong> தேர்வு செய்யவும். இவை பயிற்சிக்கும் இறுதிச் சோதனைக்கும் பயன்படுத்தப்படாத பத்து ஜோடிகள். 20-ல் 14 முடிவுகள் சரி. காபி மற்றும் ராக்கெட் அசல் படங்கள் தவறாகக் குறிக்கப்பட்டன. விண்மீன், நாணயம், செங்கல் சுவர் மற்றும் சரளைப் பாதைப் படங்களின் திருத்தங்கள் பிடிபடவில்லை. இந்தத் தவறுகளில் ஒன்றையும் செய்முறை விளக்கத்தில் காட்டவும்.</p>
+<p><img alt="Gallery after running all twenty samples" src="docs/screenshots/07-gallery.jpg" /></p>
+<table>
+<thead>
+<tr>
+<th>Scene · காட்சி</th>
+<th>Reference · அசல்</th>
+<th>Edited · திருத்தியது</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coffee cup · copy-move</td>
+<td><img alt="Coffee cup control" src="samples/original.jpg" /></td>
+<td><img alt="Coffee cup edit" src="samples/copy-move.jpg" /></td>
+</tr>
+<tr>
+<td>Night launch · splice</td>
+<td><img alt="Night launch control" src="web/gallery/rocket-original.jpg" /></td>
+<td><img alt="Night launch edit" src="samples/splice.jpg" /></td>
+</tr>
+<tr>
+<td>Chelsea the cat · copy-move</td>
+<td><img alt="Chelsea the cat control" src="web/gallery/chelsea-original.jpg" /></td>
+<td><img alt="Chelsea the cat edit" src="web/gallery/chelsea-copy-move.jpg" /></td>
+</tr>
+<tr>
+<td>Photographer · splice</td>
+<td><img alt="Photographer control" src="web/gallery/camera-original.jpg" /></td>
+<td><img alt="Photographer edit" src="web/gallery/camera-splice.jpg" /></td>
+</tr>
+<tr>
+<td>Deep field · copy-move</td>
+<td><img alt="Deep field control" src="web/gallery/hubble_deep_field-original.jpg" /></td>
+<td><img alt="Deep field edit" src="web/gallery/hubble_deep_field-copy-move.jpg" /></td>
+</tr>
+<tr>
+<td>Space suit · splice</td>
+<td><img alt="Space suit control" src="web/gallery/astronaut-original.jpg" /></td>
+<td><img alt="Space suit edit" src="web/gallery/astronaut-splice.jpg" /></td>
+</tr>
+<tr>
+<td>Coin collection · copy-move</td>
+<td><img alt="Coin collection control" src="web/gallery/coins-original.jpg" /></td>
+<td><img alt="Coin collection edit" src="web/gallery/coins-copy-move.jpg" /></td>
+</tr>
+<tr>
+<td>Grass texture · splice</td>
+<td><img alt="Grass texture control" src="web/gallery/grass-original.jpg" /></td>
+<td><img alt="Grass texture edit" src="web/gallery/grass-splice.jpg" /></td>
+</tr>
+<tr>
+<td>Brick wall · copy-move</td>
+<td><img alt="Brick wall control" src="web/gallery/brick-original.jpg" /></td>
+<td><img alt="Brick wall edit" src="web/gallery/brick-copy-move.jpg" /></td>
+</tr>
+<tr>
+<td>Gravel path · splice</td>
+<td><img alt="Gravel path control" src="web/gallery/gravel-original.jpg" /></td>
+<td><img alt="Gravel path edit" src="web/gallery/gravel-splice.jpg" /></td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-tests-and-retraining">6. Tests and retraining · சோதனை மற்றும் மறுபயிற்சி</h2>
+<p>Run these separately from the project folder. The first command checks the installation with 20 automated tests. The second refits the model from <a href="data/features.csv">600 numeric records</a>. Restart the app to load new parameters. The client can run the supplied model without retraining.</p>
+<p lang="ta">முதல் கட்டளை மென்பொருளின் 20 சோதனைகளை இயக்கும். இரண்டாவது கட்டளை 600 பதிவுகளிலிருந்து மாதிரிக்கு மீண்டும் பயிற்சி அளிக்கும். புதிய மாதிரியைப் பயன்படுத்தச் செயலியை நிறுத்தி மீண்டும் திறக்கவும். சாதாரணமாகப் பயன்படுத்த மறுபயிற்சி தேவையில்லை.</p>
+<pre><code class="language-powershell">.\START.bat test
+.\.venv\Scripts\python.exe train.py
+</code></pre>
+<p><strong>Optional photo experiment</strong> · Work in a copy. This command replaces the CSV and classifier. Supply a flat folder of at least ten distinct, permitted, unedited JPEG or PNG photographs, minimum 256 pixels on each side, within 24 MP and 6:1. Remove duplicates and near-duplicates. More varied photos give a more useful experiment. Omit <code>--save-images</code> to avoid retaining generated pairs. Keep source filenames private if needed.</p>
+<p><strong>சொந்தப் படங்களில் பயிற்சி</strong> · கீழுள்ள கட்டளை தரவு அட்டவணையையும் மாதிரியையும் மாற்றும். திட்டத்தின் நகலில் மட்டும் முயற்சிக்கவும். குறைந்தது 10 வெவ்வேறு படங்களை ஒரே கோப்புறையில் வைக்கவும். ஒவ்வொரு பக்கமும் குறைந்தது 256 பிக்சல் இருக்க வேண்டும். உருவாக்கிய ஜோடிகளைச் சேமிக்க விரும்பாவிட்டால் <code>--save-images</code> நீக்கவும். CSV-ல் மூலக் கோப்புப் பெயர்கள் இடம்பெறும்.</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe train.py --photos &quot;D:\MScPhotos&quot; --save-images
+</code></pre>
+<h3 id="troubleshooting">Troubleshooting · சிக்கல்களுக்குத் தீர்வு</h3>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Action</th>
+<th>தீர்வு</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python missing</td>
+<td>Check <code>py -3.12 --version</code> and Python x64 installation.</td>
+<td>Python 3.12 64-bit மற்றும் pip நிறுவப்பட்டுள்ளதா எனப் பார்க்கவும்.</td>
+</tr>
+<tr>
+<td>Package error</td>
+<td>Extract all files again in a fresh folder. Client users should see 11 wheels. GitHub users need internet for setup.</td>
+<td>புதுக் கோப்புறையில் முழு ZIP-ஐப் பிரித்தெடுக்கவும். Client ZIP-ல் 11 தொகுப்புகள் இருக்க வேண்டும்.</td>
+</tr>
+<tr>
+<td>Browser unavailable</td>
+<td>Keep the console open. Try <code>.\.venv\Scripts\python.exe app.py --port 6050 --open</code> after setup.</td>
+<td>கருப்புச் சாளரத்தை மூடாமல் அதில் காட்டும் முகவரியைத் திறக்கவும்.</td>
+</tr>
+<tr>
+<td>Comparison fails</td>
+<td>Use the same dimensions, crop and orientation.</td>
+<td>இரு படங்களின் அளவு, திசை, காட்சி எல்லை ஆகியவற்றைச் சரிபார்க்கவும்.</td>
+</tr>
+<tr>
+<td>Unexpected prediction</td>
+<td>Inspect both versions and consider compression or repeated textures.</td>
+<td>அசல் படத்துடன் ஒப்பிட்டு, சுருக்கம் அல்லது மீண்டும் வரும் வடிவங்கள் உள்ளனவா எனப் பார்க்கவும்.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-viva-and-project-plan">7. Viva and project plan · வாய்மொழித் தேர்வும் திட்டப் பணிகளும்</h2>
+<p><strong>Why use an SVM?</strong> The experiment compares four options using a fixed validation rule. The linear model with all signals won and is small enough for local inference. Another dataset may select a different model.</p>
+<p><strong>SVM ஏன்?</strong> நான்கு அமைப்புகளில் முழு அம்சங்களைக் கொண்ட SVM சரிபார்ப்புத் தரவில் அதிக F1 பெற்றது. குறைந்த கணினி வளங்களுடன் இயங்குகிறது. வேறு தரவில் மற்றொரு மாதிரி தேர்வாகலாம்.</p>
+<p><strong>Does the model find the edited location?</strong> It screens the whole image. The orange overlay requires a second image and comes from direct pixel comparison. A convincing demo shows the result first, then adds the reference.</p>
+<p><strong>திருத்திய இடத்தை மாதிரியே கண்டறிகிறதா?</strong> மாதிரி முழுப் படத்திற்கும் ஒரே முடிவைக் கொடுக்கிறது. ஆரஞ்சு நிறத்தில் காட்டுவது இரு படங்களின் பிக்சல்களை ஒப்பிட்டுப் பெற்ற வேறுபாடு. முதலில் கணிப்பைக் காட்டி, பிறகு அசல் படத்துடன் ஒப்பிட்டுக் காட்டவும்.</p>
+<p><strong>Suggested milestones</strong> · Week 1 defines the task and sources. Week 2 creates controlled pairs and checks separation. Week 3 extracts features. Week 4 compares classifiers. Week 5 integrates the app and reports. Week 6 validates the package and presents limitations. A follow-up study could reserve an independent real-forgery dataset, compare lower false-alarm thresholds and evaluate region masks.</p>
+<p><strong>ஆறு வாரத் திட்டம்</strong> · முதல் வாரம் நோக்கம் மற்றும் படத் தேர்வு. இரண்டாம் வாரம் பட ஜோடிகள் மற்றும் தரவுப் பிரிப்பு. மூன்றாம் வாரம் அம்சங்கள். நான்காம் வாரம் மாதிரி ஒப்பீடு. ஐந்தாம் வாரம் செயலி மற்றும் அறிக்கைகள். ஆறாம் வாரம் சோதனை மற்றும் செய்முறை விளக்கம். அடுத்த ஆய்வில் உண்மையாகத் திருத்தப்பட்ட தனித் தரவுத் தொகுப்பைப் பயன்படுத்தி தவறான எச்சரிக்கைகளையும் திருத்தப்பட்ட இடங்களையும் மதிப்பிடலாம்.</p>
+<h2 id="8-data-and-credits">8. Data and credits · தரவு ஆதாரங்கள்</h2>
+<ul>
+<li><a href="https://www2.eecs.berkeley.edu/Research/Projects/CS/vision/bsds/">Berkeley Segmentation Dataset</a> · D. Martin, C. Fowlkes, D. Tal and J. Malik, <em>A Database of Human Segmented Natural Images and its Application to Evaluating Segmentation Algorithms and Measuring Ecological Statistics</em>, ICCV 2001, vol. 2, pp. 416–423. The project provides derived features and code. Get raw BSDS300 images separately from Berkeley to rebuild from pixels.</li>
+<li><a href="https://scikit-image.org/docs/stable/api/skimage.data.html">scikit-image sample data</a> · Gallery inputs from version 0.25.2. Coffee by Rachel Michetti at Pikolo Espresso Bar, Chelsea by Stefan van der Walt, Camera by Lav Varshney, Brick and Gravel from CC0 Textures, Grass by linolafett (CC0). Astronaut Eileen Collins and Hubble Deep Field from NASA, DSCOVR launch from SpaceX (public domain). Coins from the Brooklyn Museum (no known copyright restrictions). The gallery contains resized and edited examples made for this demonstration.</li>
+<li><a href="web/gallery/catalog.json">Pair descriptions and file names</a> · <a href="model/classifier.json">Saved model and metrics</a>. The eight screenshots are from the running local application.</li>
+</ul>
+<p lang="ta">மூலப் பயிற்சிப் படங்களுக்குப் பதிலாக அவற்றிலிருந்து எடுத்த அளவீடுகள் வழங்கப்பட்டுள்ளன. செய்முறைக்கான 20 படங்களும் நேரடியாகச் செயலியில் எடுத்த எட்டு திரைப்பிடிப்புகளும் தொகுப்பில் உள்ளன.</p></main></html>

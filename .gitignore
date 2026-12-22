@@ -1,0 +1,14 @@
+.packages/
+__pycache__/
+*.pyc
+*.log
+.venv/
+data/images/
+*.tmp
+*.zip
+wheels/
+*.docx
+web/capture.*
+*.whl
+.env
+*.bak
