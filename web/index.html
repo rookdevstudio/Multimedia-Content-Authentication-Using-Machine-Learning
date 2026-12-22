@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multimedia Content Authentication Using Machine Learning</title>
+<link href="/web/style.css" rel="stylesheet"><link rel="icon" href="/web/mark.svg"><link href="/web/gallery.css" rel="stylesheet"><script defer src="/web/app.js"></script><script defer src="/web/gallery.js"></script><script defer src="/web/report.js"></script></head>
+<body>
+<header><div class="bar wrap"><a href="#analyze" class="brand"><img src="/web/mark.svg" alt="" width="36" height="36">Traceframe <small class="version">v2</small></a>
+<nav aria-label="Main"><a href="#analyze">Analyze</a><a href="#samples">Samples</a><a href="#evaluation">Model evaluation</a><a href="#method">Method</a></nav>
+<span class="local"><i></i> Local processing</span></div></header>
+<main class="wrap">
+<section id="analyze">
+<div class="intro"><div class="kicker">Multimedia Content Authentication Using Machine Learning</div>
+<h1>Check an image for edits</h1><p>Look for signs of copied regions or content added from another image.</p></div>
+<div id="entry" class="grid">
+<div class="panel picker"><div id="drop" tabindex="0" role="button" aria-label="Choose or drop a JPEG or PNG image">
+<svg class="art" width="150" height="118" viewBox="0 0 150 118" fill="none" aria-hidden="true">
+<rect x="31" y="15" width="90" height="76" rx="12" transform="rotate(11 31 15)" fill="#becafc"/>
+<g transform="rotate(-9 73 55)"><rect x="22" y="19" width="95" height="76" rx="12" fill="#fff" stroke="#93a6fb" stroke-width="2"/>
+<rect x="30" y="27" width="79" height="60" rx="7" fill="#e1eaff"/><circle cx="88" cy="42" r="7" fill="#f5aa55"/>
+<path d="M30 72L51 49Q55 45 59 50L89 87H37Q30 87 30 80Z" fill="#889ef5"/>
+<path d="M54 87L84 57Q88 53 92 57L109 73V80Q109 87 102 87Z" fill="#5264e5"/></g>
+<circle cx="110" cy="85" r="20" fill="#4253d8" stroke="#fff" stroke-width="4"/><path d="M110 94V76M102 84L110 76L118 84" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 24H24M19 19V29M129 49H139M134 44V54" stroke="#8094ee" stroke-width="2" stroke-linecap="round"/></svg>
+<h2 id="pickTitle">Drop your image here</h2><p id="formats">JPEG or PNG <span>·</span> Up to 12 MiB</p>
+<span class="primary" id="choose">Choose image <span aria-hidden="true">↑</span></span></div>
+<input type="file" hidden id="file" accept="image/jpeg,image/png">
+<div class="privacy"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Processed locally. The server does not save your uploads.</div>
+</div>
+<aside class="panel samples"><div class="sample-head"><h2>Try a sample</h2><a href="#samples">View all 20 &rarr;</a></div><p>Select a sample to run the model.</p>
+<div id="examples">
+<button data-id="chelsea" data-version="before"><img src="/web/gallery/chelsea-original.jpg" alt=""><span><b>Original</b><small>Unaltered scene</small></span></button>
+<button data-id="coffee"><img src="/samples/copy-move.jpg" alt=""><span><b>Copy-move</b><small>Part of the scene repeated</small></span></button>
+<button data-id="astronaut"><img src="/web/gallery/astronaut-splice.jpg" alt=""><span><b>Splicing</b><small>Part of another image added</small></span></button>
+</div></aside></div>
+<p role="alert" id="error" hidden></p>
+<div id="result" hidden aria-live="polite">
+<div class="actions"><button id="again" class="secondary">← New analysis</button><a href="#samples" id="backSamples" hidden>All samples</a><button id="jsonReport" class="secondary">Save results</button><button id="print" class="secondary">Print / Save PDF</button></div>
+<div class="resultgrid grid">
+<article class="panel picture"><div class="tabs"><button id="normal" aria-pressed="true">Image</button><button id="residual" aria-pressed="false">Noise residual</button><button id="compare" aria-pressed="false">Compare</button></div>
+<div class="frame" id="single"><img id="preview" alt="Analysed image"></div>
+<div id="comparison" hidden>
+ <div id="pairView">
+  <figure><figcaption id="leftCaption">Original</figcaption><img id="leftView" alt="Reference"></figure>
+  <figure><figcaption id="rightCaption">Edited</figcaption><img id="rightView" alt="Compared version"></figure>
+ </div>
+ <div id="diffView" hidden><canvas id="diffCanvas" aria-label="Pixel difference map"></canvas></div>
+ <label id="sensitivity" hidden>Difference threshold <input id="tolerance" type="range" min="1" max="100" value="24"><output id="level">24</output></label><div class="compare-foot"><button id="diffToggle" aria-pressed="false">Show differences</button><span id="pixelCount"></span></div>
+ <p class="tiny" id="diffHint"></p>
+</div>
+<input id="refFile" type="file" accept="image/png,image/jpeg" hidden>
+<div id="referenceActions" hidden><button id="changeReference">Choose reference</button><span id="referenceName"></span></div>
+<div role="alert" id="refError" hidden></div>
+<b id="filename"></b><p id="metadata"></p><small id="note"></small></article>
+<article class="panel verdict"><div class="kicker">Analysis result</div><h2 id="decision"></h2><p id="explanation"></p>
+<div class="scale"><span>Model score</span><strong id="score"></strong></div>
+<div class="meter"><div></div><i></i></div><small id="cutoff"></small>
+<dl id="signals"></dl><div class="hint" id="algorithm"></div>
+<div id="known" hidden><div class="truth-row"><b id="knownLabel"></b><span id="match"></span></div><p id="explainKnown"></p><div class="truth-row"><button id="switchVersion"></button><a id="saveSample" download>Save image</a></div></div>
+</article></div></div>
+<p class="notice"><b>Research prototype.</b> A flag calls for review. A clear result cannot prove authenticity. <a href="#evaluation">See test results →</a></p>
+</section>
+<section id="samples" hidden>
+ <div class="intro sample-intro"><div><div class="kicker">Interactive examples</div><h1>Sample gallery</h1>
+ <p>10 pairs, 20 images. Analyze either version and compare the two.</p></div>
+ <div class="export-group"><button id="exportBatch" class="secondary" hidden>Export CSV</button> <button id="runGallery" class="primary">Test all 20 images</button></div></div>
+ <div class="gallery-controls">
+  <div id="filters" role="group" aria-label="Filter sample pairs">
+   <button data-kind="all" aria-pressed="true">All pairs <span>10</span></button>
+   <button data-kind="copy-move" aria-pressed="false">Copy-move <span>5</span></button>
+   <button data-kind="splice" aria-pressed="false">Splicing <span>5</span></button>
+  </div>
+  <a href="#analyze" id="uploadInstead">Analyze your own image &rarr;</a>
+ </div>
+ <div id="galleryStats" hidden role="status"></div>
+ <div id="galleryCards" aria-live="polite"></div>
+ <p class="notice"><b>Demo collection.</b> These ten source images are separate from the training data. Their edits are simulated. Gallery results are illustrative. <a href="#evaluation">View held-out test results &rarr;</a></p>
+</section>
+<section id="evaluation" hidden><div class="intro"><div class="kicker">Model evaluation</div><h1>How the model performed</h1><p id="studytext"></p></div>
+<div id="statistics"></div><div id="outcomes" class="panel"></div><div class="panel details"><h2>Classifier comparison</h2><p>The highest validation F1 determines the deployed model. Test scores are reported after selection.</p>
+<div class="scroll"><table><thead><tr><th>Classifier</th><th>Features</th><th>Validation F1</th><th>Test F1</th><th>Accuracy</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="comparison"><div><h3>Test confusion matrix</h3><div id="matrix"></div></div><div><h3>Detection by edit type</h3><div id="recalls"></div></div></div></div>
+<p class="notice" id="limit"></p></section>
+<section id="method" hidden><div class="intro"><div class="kicker">Method</div><h1>From pixels to a decision</h1><p>The model scores one image at a time. You can add a reference afterwards for visual comparison.</p></div>
+<article class="panel details steps">
+<div><h2>Check the file</h2><p>Decode a JPEG or PNG, apply its orientation and reduce the longest side to at most 512 pixels. Transparent areas are placed on white. The original file stays unchanged.</p></div>
+<div><h2>Look for repetition</h2><p>OpenCV locates distinctive points with ORB. Pairs that match and move by a similar distance in the same direction can indicate a copied region. Repeating tiles and windows may also match.</p></div>
+<div><h2>Measure local changes</h2><p>Compare noise and texture across blocks, look for straight seams and measure colour changes. The residual view amplifies differences between the image and a blurred copy. Bright edges are not proof of tampering.</p></div>
+<div><h2>Compare the score with a threshold</h2><p>Training compares a linear support vector machine and a random forest. Each uses either four repetition measures or all twelve features. The validation set determines the threshold. The score is not a probability of forgery.</p></div>
+<div><h2>Review the evidence</h2><p>Ask for the original when possible. Small, blended or recompressed edits may go undetected. The system does not verify identity, certify an event, detect AI generation or locate exact edited pixels.</p></div>
+<div><h2>Compare two versions</h2><p>In Samples, select a version and press Compare. For your own image, choose an aligned reference of the same dimensions. The map highlights preview pixels with a change greater than the selected threshold (default 24 out of 255) in at least one colour channel. Compression, resizing and movement can also cause differences. This comparison is separate from the model score.</p></div>
+</article></section>
+</main>
+<footer class="wrap"><span>M.Sc. Computer Science</span><span>Image authentication lab</span></footer>
+</body></html>
